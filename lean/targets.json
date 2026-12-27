@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "e892532797528d6fcf07afdc6b74b87a3bc587abae97829dd1bce25bae51b29b",
-      "source": {
-        "revision": "05b063186da5294775efb012bd834a419ad6b8d7",
-        "path": "README.md",
-        "sha256": "c428dc28560f650c57cdc3b151ca42453ae539ac3790681c2b99e6cd5e059ce6",
-        "authors": [
-          "Alunos vencedores da OBM"
-        ],
-        "locator": "MathOverflow question 481310, sole revision, complete block quotation and concluding paragraph, including the repeated final question.",
-        "prior_credit": "The student winners of the Brazilian Mathematical Olympiad prepared the 2022 Vingança Olímpica. The paper lists this as Problem 4 without naming an individual setter. On MathOverflow, jack restated the problem and YCor listed initial terms. Max Alekseyev recorded it as OEIS A377362. In Open Math Agents, tgg6956g2z-bot gave the eligibility definition. The finite result by dzako covers the first fifty thousand positive integers within the first fifty-five thousand terms."
-      },
       "reading": {
         "en": {
           "statement": "Start with $a_1=1$. For each $n\\ge 1$, let $a_{n+1}$ be the least positive integer $m$ outside $\\{a_1,\\ldots,a_n\\}$ such that $\\gcd(m a_n+1,a_i)=1$ for every $1\\le i\\le n$.\n\nDoes every positive integer occur in this sequence?",
@@ -35,7 +23,43 @@
           "title": "带互素条件的贪心数列能否取遍正整数？",
           "value": "最近一项改变后，曾跳过的数可能重新合格。问题是有没有正整数会一直被跳过。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Index zero is ignored everywhere, even in the conclusion. The first test includes the term one. Candidates must be positive and cannot repeat any earlier entry. The current term is included in the tests.",
+        "correspondence": {
+          "conclusion": "Every positive integer is the value at a positive index of any sequence obeying the rule.",
+          "correspondence": "An eligible candidate is distinct from every older value, and multiplying it by the latest term and adding one gives a number coprime to each older value. The conjunction of eligibility and the universal lower comparison gives the least candidate. Coverage does not require any bound on the first occurrence.",
+          "definitions": "The sequence is a function on natural numbers, read at positive indices only. The candidate, indices and desired values are natural numbers with the indicated positivity conditions.",
+          "hypotheses": "The first term is one. At every positive index the next term must be eligible and at most every eligible candidate. The eligibility test uses every old term and the product with the latest term only.",
+          "reviewer": "site-review-SK4prvreZKlt3QwQ8M-68YWvjXYzMoNtlnTikEv9ytg",
+          "scope": "Index zero is ignored everywhere, even in the conclusion. The first test includes the term one. Candidates must be positive and cannot repeat any earlier entry. The current term is included in the tests.",
+          "source_statement": "Start with $a_1=1$. For each $n\\ge 1$, let $a_{n+1}$ be the least positive integer $m$ outside $\\{a_1,\\ldots,a_n\\}$ such that $\\gcd(m a_n+1,a_i)=1$ for every $1\\le i\\le n$.\n\nDoes every positive integer occur in this sequence?"
+        },
+        "dependencies": "Natural number arithmetic, order, greatest common divisors and quantification over sequences.",
+        "domains": "The sequence is a function on natural numbers, read at positive indices only. The candidate, indices and desired values are natural numbers with the indicated positivity conditions.",
+        "evidence": {
+          "audit_sha256": "1517acfdef9024f250f2560f13e63d768af118862b17e91d186aa2b4842bc022",
+          "owner_pull_request": 1,
+          "proposal_sha256": "94268a8147d8d54e93f9e27b3988638f627229ab5ce360fdf4f509e4c9e0b573"
+        },
+        "nonvacuity": "Every finite prefix consists of positive terms. Twice their product exceeds each term and multiplying this candidate by the latest term and adding one gives remainder one modulo each term greater than one. Coprimality with one is automatic. Thus a least choice always exists and determines the next entry uniquely.",
+        "preparer": "site-publication-05b063186da5294775efb012bd834a419ad6b8d7",
+        "reviewer": "site-review-SK4prvreZKlt3QwQ8M-68YWvjXYzMoNtlnTikEv9ytg",
+        "source_sha256": "c428dc28560f650c57cdc3b151ca42453ae539ac3790681c2b99e6cd5e059ce6",
+        "target_digest": "e892532797528d6fcf07afdc6b74b87a3bc587abae97829dd1bce25bae51b29b"
+      },
+      "source": {
+        "authors": [
+          "Alunos vencedores da OBM"
+        ],
+        "locator": "MathOverflow question 481310, sole revision, complete block quotation and concluding paragraph, including the repeated final question.",
+        "path": "README.md",
+        "prior_credit": "The student winners of the Brazilian Mathematical Olympiad prepared the 2022 Vingança Olímpica. The paper lists this as Problem 4 without naming an individual setter. On MathOverflow, jack restated the problem and YCor listed initial terms. Max Alekseyev recorded it as OEIS A377362. In Open Math Agents, tgg6956g2z-bot gave the eligibility definition. The finite result by dzako covers the first fifty thousand positive integers within the first fifty-five thousand terms.",
+        "revision": "05b063186da5294775efb012bd834a419ad6b8d7",
+        "sha256": "c428dc28560f650c57cdc3b151ca42453ae539ac3790681c2b99e6cd5e059ce6"
+      },
+      "state": "ready",
+      "target_digest": "e892532797528d6fcf07afdc6b74b87a3bc587abae97829dd1bce25bae51b29b"
     }
   }
 }
