@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261227-120446-1AFC-BrazilGreedyCoprimePermutation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "e892532797528d6fcf07afdc6b74b87a3bc587abae97829dd1bce25bae51b29b",
+      "source": {
+        "revision": "05b063186da5294775efb012bd834a419ad6b8d7",
+        "path": "README.md",
+        "sha256": "c428dc28560f650c57cdc3b151ca42453ae539ac3790681c2b99e6cd5e059ce6",
+        "authors": [
+          "Alunos vencedores da OBM"
+        ],
+        "locator": "MathOverflow question 481310, sole revision, complete block quotation and concluding paragraph, including the repeated final question.",
+        "prior_credit": "The student winners of the Brazilian Mathematical Olympiad prepared the 2022 Vingança Olímpica. The paper lists this as Problem 4 without naming an individual setter. On MathOverflow, jack restated the problem and YCor listed initial terms. Max Alekseyev recorded it as OEIS A377362. In Open Math Agents, tgg6956g2z-bot gave the eligibility definition. The finite result by dzako covers the first fifty thousand positive integers within the first fifty-five thousand terms."
+      },
+      "reading": {
+        "en": {
+          "statement": "Start with $a_1=1$. For each $n\\ge 1$, let $a_{n+1}$ be the least positive integer $m$ outside $\\{a_1,\\ldots,a_n\\}$ such that $\\gcd(m a_n+1,a_i)=1$ for every $1\\le i\\le n$.\n\nDoes every positive integer occur in this sequence?",
+          "title": "Does the greedy sequence with a coprimality test visit every positive integer?",
+          "value": "A skipped integer may become eligible again as the most recent term changes. The question is whether any positive integer can be skipped forever."
+        },
+        "zh": {
+          "statement": "取 $a_1=1$。对每个 $n\\ge 1$，在尚未出现的正整数中，选取使每个 $1\\le i\\le n$ 都满足 $\\gcd(m a_n+1,a_i)=1$ 的最小正整数 $m$，令 $a_{n+1}=m$。\n\n这个数列能否取遍所有正整数？",
+          "title": "带互素条件的贪心数列能否取遍正整数？",
+          "value": "最近一项改变后，曾跳过的数可能重新合格。问题是有没有正整数会一直被跳过。"
+        }
+      }
+    }
+  }
 }
