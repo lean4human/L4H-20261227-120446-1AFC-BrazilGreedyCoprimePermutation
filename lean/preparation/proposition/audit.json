@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The separate requirements on index and value exclude index zero and the value zero.",
+      "clause": "sequence",
+      "conclusion": "Every sequence satisfying these hypotheses must contain each positive integer.",
+      "definitions": "The function a supplies the term at each index, with index zero left irrelevant.",
+      "dependencies": "Mathlib supplies the natural numbers, function types, multiplication and the greatest common divisor.",
+      "hypotheses": "The beginning and the least-eligible-step conditions are both hypotheses on the same sequence.",
+      "nonvacuity": "From each positive finite prefix, twice its term product is a larger eligible value, so the recursion can continue.",
+      "quantifiers": "The proposition quantifies over every function of natural indices, with the recurrence imposed from index one.",
+      "scope_and_credit": "The contest paper's Problem 4 and the MathOverflow restatement define the same greedy rule.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first step the positive unused two is eligible and all positive candidates below it are already used.",
+      "clause": "start",
+      "conclusion": "The requested occurrence of one already holds at index one.",
+      "definitions": "The equality at index one fixes the base case independently of the later minimum rule.",
+      "dependencies": "The base case uses equality and positivity of one in the natural numbers.",
+      "hypotheses": "The first term is assumed before applying the hypotheses for positive steps.",
+      "nonvacuity": "For the prefix consisting of one, multiplying the previous term by two and adding one gives three, coprime to one.",
+      "quantifiers": "The first term is fixed to one for all sequences considered, rather than chosen existentially.",
+      "scope_and_credit": "Both the original Portuguese statement and the restatement begin with the same initial term.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the index is one the comparison ranges only over the first term.",
+      "clause": "index",
+      "conclusion": "The hypotheses control every term after the base case without a finite cutoff.",
+      "definitions": "The step with source index n determines the value at its immediate successor.",
+      "dependencies": "The bounds are inequalities of natural numbers. A successor index is again positive.",
+      "hypotheses": "Index zero is immaterial and the greatest common divisor test includes index n itself.",
+      "nonvacuity": "At every positive step the earlier index interval contains at least index one.",
+      "quantifiers": "Each step index at least one must obey the eligibility and minimality rules.",
+      "scope_and_credit": "The original rule uses positive indices and tests every previous index through the current one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An index-one check gives two as the smallest positive candidate because one is used.",
+      "clause": "next",
+      "conclusion": "Together the two conditions specify a least eligible value in the natural order.",
+      "definitions": "Eligibility bundles positivity, nonappearance and the source's coprimality condition.",
+      "dependencies": "The argument uses the natural number well-order to get a minimum from any nonempty candidate set.",
+      "hypotheses": "The comparison requires the actual eligible successor, excluding an arbitrary lower bound on eligible candidates.",
+      "nonvacuity": "An eligible candidate can always be made by taking a sufficiently large positive multiple of all previous terms.",
+      "quantifiers": "For each positive step the chosen successor must satisfy eligibility before it is compared with all alternatives.",
+      "scope_and_credit": "The selected source uses smallest in the defining sentence, as does the original Portuguese problem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero passes a coprimality check against one but cannot be selected.",
+      "clause": "positive",
+      "conclusion": "The recurrence and initial equality imply every term with positive index is positive.",
+      "definitions": "Positivity is a membership condition on the eligible values and hence on the actual successor.",
+      "dependencies": "The predicate uses the strict natural inequality with zero and has no coercion to integers.",
+      "hypotheses": "The hypothesis excludes zero even if it is unused and passes every greatest common divisor test.",
+      "nonvacuity": "Twice the product of previous positive terms is positive and is an eligible comparison value.",
+      "quantifiers": "Each considered alternative is a natural number and must satisfy a strict positive inequality.",
+      "scope_and_credit": "Both sources restrict the chosen values to positive integers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first stage, one fails the unused test even though its greatest common divisor test passes.",
+      "clause": "unused",
+      "conclusion": "No value may recur when it is selected as the next term.",
+      "definitions": "The inequality compares the candidate value to each prior value individually.",
+      "dependencies": "Natural equality and the positive interval of earlier indices express the source's excluded set.",
+      "hypotheses": "Independence from the coprimality test is preserved because each comparison is conjoined with a gcd condition.",
+      "nonvacuity": "For a positive prefix, each previous value is at most the term product, so twice that product is unused.",
+      "quantifiers": "Every positive earlier index up through the current step participates in the nonappearance check.",
+      "scope_and_credit": "The phrase distinct from the preceding terms is independent of the later permutation conclusion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the first step the comparison is always against one, giving gcd one.",
+      "clause": "gcd",
+      "conclusion": "Equality to one is exactly the pairwise coprimality demanded at that step.",
+      "definitions": "The left gcd argument is the candidate times the immediately previous term plus one.",
+      "dependencies": "The target uses Nat.gcd and ordinary product and addition with the source's grouping.",
+      "hypotheses": "The right argument is each earlier term, including the most recent term.",
+      "nonvacuity": "For a multiple of the prefix product the left gcd argument is congruent to one modulo each earlier term.",
+      "quantifiers": "The test is evaluated once per earlier index for each candidate.",
+      "scope_and_credit": "Both the Portuguese original and the later public restatement give the same product plus one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n equal to one, the range is the singleton containing one.",
+      "clause": "allindices",
+      "conclusion": "The conditions imply the new term is unused and passes every gcd test on the prefix.",
+      "definitions": "Both inequalities act as premises of the single prior-term test.",
+      "dependencies": "The exact interval is represented by natural comparisons rather than an approximate prefix bound.",
+      "hypotheses": "The last index is included. An index above n and index zero impose no restrictions.",
+      "nonvacuity": "Longer prefixes enlarge the list of checks without excluding the large multiple construction.",
+      "quantifiers": "The universal index condition checks every index from one through n inclusively.",
+      "scope_and_credit": "The source explicitly lists indices one through n and does not omit any interior term.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first step, two is eligible, one is used and zero is excluded.",
+      "clause": "minimum",
+      "conclusion": "Two different choices cannot both be least because the natural order is antisymmetric.",
+      "definitions": "Membership of the chosen value together with the universal lower-bound property expresses leastness.",
+      "dependencies": "The equivalence with the older IsLeast formulation is obtained by unfolding set membership and IsLeast.",
+      "hypotheses": "The comparison ignores ineligible values. The chosen value itself must be eligible.",
+      "nonvacuity": "A finite positive prefix always admits an eligible big multiple, so the leastness condition is meaningful.",
+      "quantifiers": "Every eligible alternative is compared to the chosen successor with a weak inequality.",
+      "scope_and_credit": "The published finite-prefix result uses this same least-element representation on its limited domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The existential excludes unused index zero, so a value stored there cannot certify coverage.",
+      "clause": "coverage",
+      "conclusion": "This is the full surjectivity on positive integers requested in the source.",
+      "definitions": "The occurrence is an exact equality between the requested value and a sequence term.",
+      "dependencies": "The standard natural quantifiers implement coverage directly, with no separate asymptotic limit.",
+      "hypotheses": "The hypothesis is the original greedy recursion for all positive indices, without added eventuality assumptions.",
+      "nonvacuity": "Values one and two occur by the base case and the first step, while the statement requires arbitrary positive values.",
+      "quantifiers": "For every positive requested value there must exist a positive position where it occurs.",
+      "scope_and_credit": "The cited finite result through fifty thousand and the OEIS table are partial checks rather than answers to the source question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "94268a8147d8d54e93f9e27b3988638f627229ab5ce360fdf4f509e4c9e0b573",
+  "repository": "lean4human/L4H-20261227-120446-1AFC-BrazilGreedyCoprimePermutation",
+  "reviewer_operation": "site-review-SK4prvreZKlt3QwQ8M-68YWvjXYzMoNtlnTikEv9ytg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The comparison checks each initial and step condition, the exact arithmetic input and its index range, and unrestricted occurrence of every positive value among positive indices. A constructive nonempty eligibility argument rules out vacuity of the step condition. The finite available verification does not answer the concluding question.",
+  "source_digest": "c428dc28560f650c57cdc3b151ca42453ae539ac3790681c2b99e6cd5e059ce6",
+  "target_id": "proposition"
+}
