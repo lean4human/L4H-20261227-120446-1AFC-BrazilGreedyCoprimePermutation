@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a sequence",
+      "id": "sequence",
+      "lean_fragment": "∀ a : Nat → Nat",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$a_1=1$",
+      "id": "start",
+      "lean_fragment": "a 1 = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for each $n \\geq 1$",
+      "id": "index",
+      "lean_fragment": "∀ n : Nat, 1 ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$a_{n+1}$ is the smallest positive integer",
+      "id": "next",
+      "lean_fragment": "brazilGreedyEligible a n (a (n + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "positive integer distinct from",
+      "id": "positive",
+      "lean_fragment": "0 < m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "distinct from $a_1,a_2,...,a_n$",
+      "id": "unused",
+      "lean_fragment": "m ≠ a i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\gcd(a_{n+1}a_n+1,a_i)=1$",
+      "id": "gcd",
+      "lean_fragment": "Nat.gcd (m * a n + 1) (a i) = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for each $i=1,2,...,n$",
+      "id": "allindices",
+      "lean_fragment": "∀ i : Nat, 1 ≤ i → i ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "smallest positive integer",
+      "id": "minimum",
+      "lean_fragment": "∀ m : Nat, brazilGreedyEligible a n m → a (n + 1) ≤ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every positive integer appears in $a_n$",
+      "id": "coverage",
+      "lean_fragment": "∀ k : Nat, 0 < k → ∃ j : Nat, 1 ≤ j ∧ a j = k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-05b063186da5294775efb012bd834a419ad6b8d7",
+  "reading": {
+    "en": {
+      "contribution": "A skipped integer may become eligible again as the most recent term changes. The question is whether any positive integer can be skipped forever.",
+      "credit": "The student winners of the Brazilian Mathematical Olympiad prepared the 2022 Vingança Olímpica. The paper lists this as Problem 4 without naming an individual setter. On MathOverflow, jack restated the problem and YCor listed initial terms. Max Alekseyev recorded it as OEIS A377362. In Open Math Agents, tgg6956g2z-bot gave the eligibility definition. The finite result by dzako covers the first fifty thousand positive integers within the first fifty-five thousand terms.",
+      "motivation": "After four, choosing five would produce twenty-one, which shares a factor with the earlier term three. The rule selects six instead, then returns to five.",
+      "statement": "Start with $a_1=1$. For each $n\\ge 1$, let $a_{n+1}$ be the least positive integer $m$ outside $\\{a_1,\\ldots,a_n\\}$ such that $\\gcd(m a_n+1,a_i)=1$ for every $1\\le i\\le n$.\n\nDoes every positive integer occur in this sequence?",
+      "title": "Does the greedy sequence with a coprimality test visit every positive integer?"
+    },
+    "zh": {
+      "contribution": "最近一项改变后，曾跳过的数可能重新合格。问题是有没有正整数会一直被跳过。",
+      "credit": "巴西数学奥林匹克竞赛的获奖学生为 2022 年 Vingança Olímpica 出题。这是试卷第 4 题，试卷未列出个人出题人。jack 在 MathOverflow 转述了问题，YCor 列出初始项。Max Alekseyev 将其登记为 OEIS A377362。在 Open Math Agents 中，tgg6956g2z-bot 给出了候选数的判定条件。dzako 证明前五万五千项包含从一到五万的每个整数。",
+      "motivation": "在四之后选五会得到二十一，它与前面出现过的三有公因子。于是数列先选六，下一步又回到五。",
+      "statement": "取 $a_1=1$。对每个 $n\\ge 1$，在尚未出现的正整数中，选取使每个 $1\\le i\\le n$ 都满足 $\\gcd(m a_n+1,a_i)=1$ 的最小正整数 $m$，令 $a_{n+1}=m$。\n\n这个数列能否取遍所有正整数？",
+      "title": "带互素条件的贪心数列能否取遍正整数？"
+    }
+  },
+  "repository": "lean4human/L4H-20261227-120446-1AFC-BrazilGreedyCoprimePermutation",
+  "review_scope": {
+    "boundary_cases": "Index zero is ignored everywhere, even in the conclusion. The first test includes the term one. Candidates must be positive and cannot repeat any earlier entry. The current term is included in the tests.",
+    "correspondence": {
+      "conclusion": "Every positive integer is the value at a positive index of any sequence obeying the rule.",
+      "correspondence": "An eligible candidate is distinct from every older value, and multiplying it by the latest term and adding one gives a number coprime to each older value. The conjunction of eligibility and the universal lower comparison gives the least candidate. Coverage does not require any bound on the first occurrence.",
+      "definitions": "The sequence is a function on natural numbers, read at positive indices only. The candidate, indices and desired values are natural numbers with the indicated positivity conditions.",
+      "hypotheses": "The first term is one. At every positive index the next term must be eligible and at most every eligible candidate. The eligibility test uses every old term and the product with the latest term only.",
+      "reviewer": "site-review-SK4prvreZKlt3QwQ8M-68YWvjXYzMoNtlnTikEv9ytg",
+      "scope": "Index zero is ignored everywhere, even in the conclusion. The first test includes the term one. Candidates must be positive and cannot repeat any earlier entry. The current term is included in the tests.",
+      "source_statement": "Start with $a_1=1$. For each $n\\ge 1$, let $a_{n+1}$ be the least positive integer $m$ outside $\\{a_1,\\ldots,a_n\\}$ such that $\\gcd(m a_n+1,a_i)=1$ for every $1\\le i\\le n$.\n\nDoes every positive integer occur in this sequence?"
+    },
+    "dependencies": "Natural number arithmetic, order, greatest common divisors and quantification over sequences.",
+    "domains": "The sequence is a function on natural numbers, read at positive indices only. The candidate, indices and desired values are natural numbers with the indicated positivity conditions.",
+    "nonvacuity": "Every finite prefix consists of positive terms. Twice their product exceeds each term and multiplying this candidate by the latest term and adding one gives remainder one modulo each term greater than one. Coprimality with one is automatic. Thus a least choice always exists and determines the next entry uniquely.",
+    "preparer": "site-publication-05b063186da5294775efb012bd834a419ad6b8d7",
+    "reviewer": "site-review-SK4prvreZKlt3QwQ8M-68YWvjXYzMoNtlnTikEv9ytg",
+    "source_sha256": "c428dc28560f650c57cdc3b151ca42453ae539ac3790681c2b99e6cd5e059ce6",
+    "target_digest": "e892532797528d6fcf07afdc6b74b87a3bc587abae97829dd1bce25bae51b29b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alunos vencedores da OBM"
+    ],
+    "locator": "MathOverflow question 481310, sole revision, complete block quotation and concluding paragraph, including the repeated final question.",
+    "path": "README.md",
+    "prior_credit": "The student winners of the Brazilian Mathematical Olympiad prepared the 2022 Vingança Olímpica. The paper lists this as Problem 4 without naming an individual setter. On MathOverflow, jack restated the problem and YCor listed initial terms. Max Alekseyev recorded it as OEIS A377362. In Open Math Agents, tgg6956g2z-bot gave the eligibility definition. The finite result by dzako covers the first fifty thousand positive integers within the first fifty-five thousand terms.",
+    "revision": "05b063186da5294775efb012bd834a419ad6b8d7",
+    "sha256": "c428dc28560f650c57cdc3b151ca42453ae539ac3790681c2b99e6cd5e059ce6"
+  },
+  "source_digest": "c428dc28560f650c57cdc3b151ca42453ae539ac3790681c2b99e6cd5e059ce6",
+  "sources": {
+    "README.md": {
+      "sha256": "c428dc28560f650c57cdc3b151ca42453ae539ac3790681c2b99e6cd5e059ce6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Init\n\ndef brazilGreedyEligible (a : Nat → Nat) (n m : Nat) : Prop :=\n  0 < m ∧ ∀ i : Nat, 1 ≤ i → i ≤ n →\n    m ≠ a i ∧ Nat.gcd (m * a n + 1) (a i) = 1\n\ndef wishpool_target_prop : Prop :=\n  ∀ a : Nat → Nat, a 1 = 1 →\n    (∀ n : Nat, 1 ≤ n →\n      brazilGreedyEligible a n (a (n + 1)) ∧\n      ∀ m : Nat, brazilGreedyEligible a n m → a (n + 1) ≤ m) →\n    ∀ k : Nat, 0 < k → ∃ j : Nat, 1 ≤ j ∧ a j = k\n",
+    "state": "preparing",
+    "target_digest": "e892532797528d6fcf07afdc6b74b87a3bc587abae97829dd1bce25bae51b29b"
+  },
+  "target_id": "proposition"
+}
